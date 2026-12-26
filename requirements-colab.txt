@@ -1,0 +1,10 @@
+# Additional packages for Google Colab (Linux x86_64 + NVIDIA CUDA).
+# Intentionally omits torch, numpy, and opencv-python so pip does NOT
+# downgrade or replace Colab's pre-installed CUDA PyTorch stack.
+mediapipe>=0.10.14
+onnxruntime>=1.18.0
+sentencepiece>=0.2.0
+safetensors>=0.4.3
+einops>=0.8.0
+gradio>=4.44.0
+huggingface_hub>=0.24.0

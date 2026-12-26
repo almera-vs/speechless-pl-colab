@@ -1,5 +1,7 @@
 .build/
+.venv/
 .venv-ingest/
+outputs/
 dist/
 .DS_Store
 __pycache__/

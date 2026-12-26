@@ -16,7 +16,11 @@
   <a href="https://github.com/andytyler/speechless">Oryginalny projekt (EN)</a>
 </p>
 
-<p align="center">Apple Silicon · macOS 14 lub nowszy · Język polski · 100% offline</p>
+<p align="center">Google Colab (Linux + NVIDIA CUDA) · Apple Silicon (macOS 14+) · Język polski</p>
+
+<p align="center">
+  <a href="https://colab.research.google.com/github/almera-vs/speechless-pl-colab/blob/main/colab_transcribe_pl.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+</p>
 
 > **⚠️ UWAGA — BARDZO WCZESNY PROTOTYP EKSPERYMENTALNY (NIEGOTOWY DO CODZIENNEGO UŻYTKU)**  
 > Ten fork oraz polski model [`wwydmanski/speechless-flare-large-pl`](https://huggingface.co/wwydmanski/speechless-flare-large-pl) to **wczesny prototyp badawczy**. W przeciwieństwie do oryginalnego angielskiego FLARE (trenowanego na >1 700 godzinach wideo), obecny polski model powstał na znacznie mniejszym zbiorze danych i na potocznej, codziennej mowie z kamerki wciąż popełnia dużo błędów. Repozytorium zawiera kompletny kod aplikacji, lokalnej interpunkcji oraz pipeline'y treningowe jako otwarty punkt startowy do dalszego skalowania.
@@ -79,6 +83,18 @@ Kliknij dwukrotnie **Prawy Option**. Srebrna kropla odłączy się od notcha i z
 ## Prywatność — co zostaje na Twoim Macu?
 
 Speechless PL czyta z ruchu warg i dodaje interpunkcję **w 100% lokalnie na Twoim Macu**. Nie przechowuje historii dyktowania ani nie wysyła nagrań do chmury. **Piaskownica (Playground)** pozwala przetestować zdania bez zapisywania i wklejania czegokolwiek.
+
+---
+
+## Google Colab i transkrypcja plików wideo (Linux / NVIDIA GPU)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/almera-vs/speechless-pl-colab/blob/main/colab_transcribe_pl.ipynb)
+
+Nie masz Maca z Apple Silicon lub chcesz przetranskrybować nagrane pliki wideo (`.mp4`, `.mov`, `.webm`, `.mkv`)? Uruchom notatnik **[`colab_transcribe_pl.ipynb`](colab_transcribe_pl.ipynb)** w **Google Colab (T4 GPU)** — bez instalacji i bez zajmowania miejsca na dysku:
+
+- Przesyłanie plików wideo bezpośrednio w interfejsie **Gradio** (`app_gradio.py`) z klikalnymi segmentami czasowymi i pobieraniem `.txt`, `.srt` oraz `.json`.
+- Transkrypcja wsadowa z linii poleceń: `python transcribe_video.py input.mp4 --model-dir .build/flare-large-pl --out-dir ./outputs`.
+- Pełna instrukcja konfiguracji Colab (w tym cache modelu na Google Drive) znajduje się w **[COLAB.md](COLAB.md)**.
 
 ---
 
